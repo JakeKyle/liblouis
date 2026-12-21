@@ -59,7 +59,7 @@ noback postpunc ' 356-3
 postpunc ’ 356-3
 
 # sign	\x0b82	56	# TAMIL SIGN ANUSVARA
-sign	\x0b83	6	# TAMIL SIGN VISARGA
+letter	\x0b83	6	# TAMIL SIGN VISARGA
 letter	\x0b85	1	# TAMIL LETTER A
 letter	\x0b86	345	# TAMIL LETTER AA
 letter	\x0b87	24	# TAMIL LETTER I
@@ -129,12 +129,10 @@ letter	\x0bd7	246 # Tamil sign Au length mark
 
 letter   \x20B9	4-1235-136	# INDIAN RUPEE SIGN
 
-# Use custom characters and virtual dots to help with back translation.
-
 # 3456 is letter 'NNA' and the number sign.
-# nofor begword \xE020 3456 # custom character set to virtual dot pattern to use in pass2 of backtranslation
-# 3456 is letter 'NNA' and the number sign.
+# Only backtranslate as number sign if at start of string
 nofor midendword \x0BA3 3456 # Devanagari LETTER NNA
+nofor word \x0BA3 3456 # Devanagari LETTER NNA - JK
 
 noback digit	\x0be6	245	# TAMIL DIGIT ZERO
 noback digit	\x0be7	1	# TAMIL DIGIT ONE
@@ -220,13 +218,15 @@ after ConsonantLetter always \x0BCC 246 #"au matra"
 
 
 # Following needed in backtranslation to override rules in tables which may be included with this table
-always \x092D\x0930  45-1235  # BHA + RA - needed to override ® in en-in-g1.ctb table
-always \x0916    46    # KHA - needed to override . (period) in en-in-g1.ctb table
-always \x091D    356    # JHA - needed to override " (close quotes) in en-in-g1.ctb table
-always \x0916\x002C   46-2  # needed to override > (less-than sign) in en-in-g1.ctb table
-always \x0916\x092E   46-134  # needed to override µ (micro sign) in en-in-g1.ctb table
-always \x0916\x0915   46-13 # to override = (equals sign) in en-in-g1.ctb table
+# devanagari rules removed - JK
+
 always \x0B83 6 # tryingto avoiding deletion of dot 6 in back translation
 punctuation \x2019 356-3 # to override noback prefix in en-chardefs.cti table
 punctuation \x2018 6-236 #  to override noback prefix in en-chardefs.cti table
 punctuation ! 235 # to override digit 6 in loweredDigits6Dots.uti table
+
+midnum . 46
+midendnumericmodechars .
+always \x0BB3\x0BC8 456-34 # to override forward slash
+noback pass2 @56-56 @56-56 # to override rule in en-in-g1.ctb
+always \x0BB3\x002E 456-256 # to override bullet point
