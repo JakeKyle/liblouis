@@ -132,7 +132,7 @@ letter   \x20B9	4-1235-136	# INDIAN RUPEE SIGN
 # 3456 is letter 'NNA' and the number sign.
 # Only backtranslate as number sign if at start of string
 nofor midendword \x0BA3 3456 # Devanagari LETTER NNA
-nofor word \x0BA3 3456 # Devanagari LETTER NNA - JK
+nofor word \x0BA3 3456 # Devanagari LETTER NNA
 
 noback digit	\x0be6	245	# TAMIL DIGIT ZERO
 noback digit	\x0be7	1	# TAMIL DIGIT ONE
@@ -164,8 +164,6 @@ noback litdigit	\x0bef	24	# TAMIL DIGIT NINE
 noback litdigit \x0BF0	1-245 # Number 10
 noback litdigit \x0BF1	1-245-245 # Number 100
 noback litdigit \x0BF2	1-245-245-245 # Number 1000
-
-
 
 #--------
 # half characters
@@ -203,8 +201,22 @@ always \x0b95\x0bcd\x0bb7\x0bcd 4-12345   #ksh with varama
 attribute ConsonantLetter \x0B95,\x0B99,\x0B9A,\x0B9C,\x0B9E,\x0B9F,\x0BA3,\x0BA4,\x0BA8,\x0BA9,\x0BAA,\x0BAE,\x0BAF,\x0BB0,\x0BB1,\x0BB2,\x0BB3,\x0BB4,\x0BB5,\x0BB6,\x0BB7,\x0BB8,\x0BB9,\x20B9
 
 # Vowels in backtranslation
-# For back translation, vowel after consonant is matra
-after ConsonantLetter always \x0BBE 345 #baraa aa ki matra
+
+# Exceptions where vowel after consonant is independent form
+nofor always \x0B87\x0B9F\x0B92 24-23456-1346
+nofor always \x0B9F\x0B88\x0B9F 23456-35-23456
+nofor always \x0B9A\x0BC1\x0BAF\x0B89 14-136-13456-136
+nofor always \x0BAE\x0BA9\x0B89\x0BB3 134-56-136-456
+nofor always \x0BAE\x0BA9\x0B89\x0BB1 134-56-136-12456
+nofor always \x0BB5\x0B9F\x0B87\x0BA8\x0BCD\x0BA4\x0BBF 1236-23456-24-4-1345-2345-24
+nofor always \x0BAA\x0BC1\x0BB1\x0B8A\x0BA4 1234-136-12456-1256-2345
+nofor always \x0B8E\x0BA8\x0BCD\x0BA4\x0B92 26-4-1345-2345-1346
+nofor begword \x0B95\x0BB3\x0B86\x0BAF\x0BCD 13-456-345-4-13456
+nofor begword \x0BB5\x0B89\x0B9A 1236-136-14
+
+
+# General rule: vowel after consonant is dependent form
+after ConsonantLetter always \x0BBE 345 # aa ki matra
 after ConsonantLetter always \x0BBF 24 #"chhoTi ii matra
 after ConsonantLetter always \x0BC0 35 #"baRii ii matra
 after ConsonantLetter always \x0BC1 136 #chhoTaa u matra
@@ -230,3 +242,6 @@ midendnumericmodechars .
 always \x0BB3\x0BC8 456-34 # to override forward slash
 noback pass2 @56-56 @56-56 # to override rule in en-in-g1.ctb
 always \x0BB3\x002E 456-256 # to override bullet point
+endword \x0BA9\x0029 56-2356 # NNNA + )
+begmidword \x0B9E 25
+word \x0B9E 25
