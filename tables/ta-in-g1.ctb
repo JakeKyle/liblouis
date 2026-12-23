@@ -27,10 +27,7 @@ include tamil.cti
 
 # Following rules needed override conflicting rules in en-in-g1.ctb and included tables
 
-# Forwards
 noback pass2 @56-56 @56-56 # to override 'noback pass2 @56-56 @56' in en-in-g1.ctb
-
-# Backwards
 prepunc \x201C 236
 postpunc \x201D 356
 postpunc .] 256-2356-3
@@ -42,6 +39,7 @@ punctuation \x2019 356-3 # to override noback prefix in en-chardefs.cti table
 punctuation \x2018 6-236 #  to override noback prefix in en-chardefs.cti table
 punctuation ! 235 # to override digit 6 in loweredDigits6Dots.uti table
 midnum . 46
+midendnumericmodechars .
 always \x0B83 6 # trying to avoiding deletion of dot 6 in back translation
 always \x0BB3\x0BC8 456-34 # to override forward slash
 always \x0BB3\x002E 456-256 # to override bullet point

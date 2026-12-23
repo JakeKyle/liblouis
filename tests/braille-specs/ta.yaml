@@ -107,7 +107,25 @@ tests:
   - ['௲','⠼⠁⠚⠚⠚', xfail: {backward: true}] # \x0BF2 Number 1000
 
 
-# 3456 is letter 'NNA' and the number sign.
+# Alternative unicode renderings of certain characters
+# Letter AU
+  - [ஔவையார், ⠪⠧⠌⠽⠜⠈⠗]
+  - [ஔவையார், ⠪⠧⠌⠽⠜⠈⠗, xfail: {backward: true}]
+  
+# Vowel Sign O
+  - [கொடி, ⠅⠭⠾⠊]
+  - [கொடி, ⠅⠭⠾⠊, xfail: {backward: true}]
+  
+# Vowel Sign OO
+  - [கோவில், ⠅⠕⠧⠊⠈⠇]
+  - [கோவில், ⠅⠕⠧⠊⠈⠇, xfail: {backward: true}]
+  
+# Vowel Sign AU
+  - [கௌரி, ⠅⠪⠗⠊]
+  - [கௌரி, ⠅⠪⠗⠊, xfail: {backward: true}]
+
+
+# Dots 3456 is letter 'NNA' and the number sign.
   - ['அணல்', '⠁⠼⠈⠇'] # nofor midendword \x0BA3 3456 # TAMIL LETTER NNA
   - ['ண','⠼'] # nofor word \x0BA3 3456 # TAMIL LETTER NNA
 
@@ -141,7 +159,7 @@ tests:
 
   - ['ஸ்ரீ','⠈⠎⠗⠔'] # always \x0bb8\x0bcd\x0bb0\x0bc0 4-234-1235-35 # sri
   - ['க்ஷ','⠟'] # always \x0b95\x0bcd\x0bb7 12345 #ksh
-  - ['க்ஷ்','⠈⠟'] # always \x0b95\x0bcd\x0bb7\x0bcd 4-12345 #ksh with varama
+  - ['க்ஷ்','⠈⠟'] # always \x0b95\x0bcd\x0bb7\x0bcd 4-12345 #ksh with virama
 
 
 # Following needed in backtranslation to override rules in tables which may be included with this table

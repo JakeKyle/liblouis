@@ -49,15 +49,6 @@
 
 include braille-patterns.cti # unicode braille.
 
-# To ensure punctuation back-translated properly
-prepunc \x201C 236
-postpunc \x201D 356
-postpunc .] 256-2356-3
-noback prepunc ' 6-236
-prepunc ‘ 6-236
-noback postpunc ' 356-3
-postpunc ’ 356-3
-
 # sign	\x0b82	56	# TAMIL SIGN ANUSVARA
 letter	\x0b83	6	# TAMIL SIGN VISARGA
 letter	\x0b85	1	# TAMIL LETTER A
@@ -66,18 +57,14 @@ letter	\x0b87	24	# TAMIL LETTER I
 letter	\x0b88	35	# TAMIL LETTER II
 letter	\x0b89	136	# TAMIL LETTER U
 letter	\x0b8a	1256	# TAMIL LETTER UU
-
 letter	\x0b8e	26	# TAMIL LETTER E
-
 letter	\x0b8f	15	# TAMIL LETTER EE
 letter	\x0b90	34	# TAMIL LETTER AI
-
 letter	\x0b92	1346	# TAMIL LETTER O
-
 letter	\x0b93	135	# TAMIL LETTER OO
 letter	\x0b94	246	# TAMIL LETTER AU
 
-#Consonents
+#Consonants
 letter	\x0b95	13	# TAMIL LETTER KA
 letter	\x0b99	346	# TAMIL LETTER NGA
 letter	\x0b9a	14	# TAMIL LETTER CHA
@@ -92,48 +79,34 @@ letter	\x0baa	1234	# TAMIL LETTER PA
 letter	\x0bae	134	# TAMIL LETTER MA
 letter	\x0baf	13456	# TAMIL LETTER YA
 letter	\x0bb0	1235	# TAMIL LETTER RA
-
 letter	\x0bb1	12456	# TAMIL LETTER RRA
-
 letter	\x0bb2	123	# TAMIL LETTER LA
-
 letter	\x0bb3	456	# TAMIL LETTER LLA
-
 letter	\x0bb4	12356	# TAMIL LETTER LLLA
-
 letter	\x0bb5	1236	# TAMIL LETTER VA
 letter	\x0bb6	146	# TAMIL LETTER SHA
 letter	\x0bb7	12346	# TAMIL LETTER SSA
 letter	\x0bb8	234	# TAMIL LETTER SA
 letter	\x0bb9	125	# TAMIL LETTER HA
 
+# Vowel Signs
 letter	\x0bbe	345	# TAMIL VOWEL SIGN AA
 letter	\x0bbf	24	# TAMIL VOWEL SIGN I
 letter	\x0bc0	35	# TAMIL VOWEL SIGN II
 letter	\x0bc1	136	# TAMIL VOWEL SIGN U
 letter	\x0bc2	1256	# TAMIL VOWEL SIGN UU
-
 letter	\x0bc6	26	# TAMIL VOWEL SIGN E
-
 letter	\x0bc7	15	# TAMIL VOWEL SIGN EE
 letter	\x0bc8	34	# TAMIL VOWEL SIGN AI
-
 letter	\x0bca	1346	# TAMIL VOWEL SIGN O
-
 letter	\x0bcb	135	# TAMIL VOWEL SIGN OO
 letter	\x0bcc	246	# TAMIL VOWEL SIGN AU
+
 letter	\x0bcd	4	# TAMIL SIGN VIRAMA
-letter	\x0bd0	5-1256 # Tamil letter Om	
+letter	\x0bd0	5-1256 # TAMIL OM	
+letter	\x0bd7	246 # TAMIL AU LENGTH MARK
 
-letter	\x0bd7	246 # Tamil sign Au length mark	
-
-letter   \x20B9	4-1235-136	# INDIAN RUPEE SIGN
-
-# 3456 is letter 'NNA' and the number sign.
-# Only backtranslate as number sign if at start of string
-nofor midendword \x0BA3 3456 # Devanagari LETTER NNA
-nofor word \x0BA3 3456 # Devanagari LETTER NNA
-
+# Numbers
 noback digit	\x0be6	245	# TAMIL DIGIT ZERO
 noback digit	\x0be7	1	# TAMIL DIGIT ONE
 noback digit	\x0be8	12	# TAMIL DIGIT TWO
@@ -145,10 +118,9 @@ noback digit	\x0bed	1245	# TAMIL DIGIT SEVEN
 noback digit	\x0bee	125	# TAMIL DIGIT EIGHT
 noback digit	\x0bef	24	# TAMIL DIGIT NINE
 
-noback digit \x0BF0	1-245 # Number 10
-noback digit \x0BF1	1-245-245 # Number 100
-noback digit \x0BF2	1-245-245-245 # Number 1000
-
+noback digit \x0BF0	1-245 # TAMIL NUMBER TEN
+noback digit \x0BF1	1-245-245 # TAMIL NUMBER ONE HUNDRED
+noback digit \x0BF2	1-245-245-245 # TAMIL NUMBER ONE THOUSAND
 
 noback litdigit	\x0be6	245	# TAMIL DIGIT ZERO
 noback litdigit	\x0be7	1	# TAMIL DIGIT ONE
@@ -161,13 +133,27 @@ noback litdigit	\x0bed	1245	# TAMIL DIGIT SEVEN
 noback litdigit	\x0bee	125	# TAMIL DIGIT EIGHT
 noback litdigit	\x0bef	24	# TAMIL DIGIT NINE
 
-noback litdigit \x0BF0	1-245 # Number 10
-noback litdigit \x0BF1	1-245-245 # Number 100
-noback litdigit \x0BF2	1-245-245-245 # Number 1000
+noback litdigit \x0BF0	1-245 # TAMIL NUMBER TEN
+noback litdigit \x0BF1	1-245-245 # TAMIL NUMBER ONE HUNDRED
+noback litdigit \x0BF2	1-245-245-245 # TAMIL NUMBER ONE THOUSAND
+
+# Additional characters
+letter   \x20B9	4-1235-136	# INDIAN RUPEE SIGN
 
 #--------
-# half characters
 
+# Alternative Unicode representations of certain letters/signs
+noback always \x0B92\x0BD7 246 # alternative representation of letter AU (O + AU LENGTH MARK)
+noback always \x0BC6\x0BBE 1346 # alternative representation of vowel sign O (E + AA)
+noback always \x0BC7\x0BBE 135  # alternative representation of vowel sign OO (EE + AA)
+noback always \x0BC6\x0BD7 246  # alternative representation of vowel sign AU (E + AU LENGTH MARK)
+
+# Dots 3456 is letter 'NNA' and the number sign.
+# Only backtranslate as number sign if at start of string
+nofor midendword \x0BA3 3456 # TAMIL LETTER NNA
+nofor word \x0BA3 3456 # TAMIL LETTER NNA
+
+# half characters
 always \x0b95\x0bcd 4-13
 always \x0b99\x0bcd 4-346
 always \x0b9a\x0bcd 4-14
@@ -192,17 +178,15 @@ always \x0bb8\x0bcd 4-234
 always \x0bb9\x0bcd 4-125
 
 # words and partwords
-# sri
-always \x0bb8\x0bcd\x0bb0\x0bc0 4-234-1235-35
-
+always \x0bb8\x0bcd\x0bb0\x0bc0 4-234-1235-35 # sri
 always \x0b95\x0bcd\x0bb7 12345   #ksh
-always \x0b95\x0bcd\x0bb7\x0bcd 4-12345   #ksh with varama
+always \x0b95\x0bcd\x0bb7\x0bcd 4-12345   #ksh with virama
 
-attribute ConsonantLetter \x0B95,\x0B99,\x0B9A,\x0B9C,\x0B9E,\x0B9F,\x0BA3,\x0BA4,\x0BA8,\x0BA9,\x0BAA,\x0BAE,\x0BAF,\x0BB0,\x0BB1,\x0BB2,\x0BB3,\x0BB4,\x0BB5,\x0BB6,\x0BB7,\x0BB8,\x0BB9,\x20B9
+attribute ConsonantLetter \x0B95,\x0B99,\x0B9A,\x0B9C,\x0B9E,\x0B9F,\x0BA3,\x0BA4,\x0BA8,\x0BA9,\x0BAA,\x0BAE,\x0BAF,\x0BB0,\x0BB1,\x0BB2,\x0BB3,\x0BB4,\x0BB5,\x0BB6,\x0BB7,\x0BB8,\x0BB9
 
 # Vowels in backtranslation
 
-# Exceptions where vowel after consonant is independent form
+# Exceptions where vowel after consonant is vowel letter (indendent vowel)
 nofor always \x0B87\x0B9F\x0B92 24-23456-1346
 nofor always \x0B9F\x0B88\x0B9F 23456-35-23456
 nofor always \x0B9A\x0BC1\x0BAF\x0B89 14-136-13456-136
@@ -214,34 +198,15 @@ nofor always \x0B8E\x0BA8\x0BCD\x0BA4\x0B92 26-4-1345-2345-1346
 nofor begword \x0B95\x0BB3\x0B86\x0BAF\x0BCD 13-456-345-4-13456
 nofor begword \x0BB5\x0B89\x0B9A 1236-136-14
 
-
-# General rule: vowel after consonant is dependent form
-after ConsonantLetter always \x0BBE 345 # aa ki matra
-after ConsonantLetter always \x0BBF 24 #"chhoTi ii matra
-after ConsonantLetter always \x0BC0 35 #"baRii ii matra
-after ConsonantLetter always \x0BC1 136 #chhoTaa u matra
-after ConsonantLetter always \x0BC2 1256 #"baRaa uu matra"
-after ConsonantLetter always \x0BC6 26 #"ai matra"
-after ConsonantLetter always \x0BC7 15 #"e matra"
-after ConsonantLetter always \x0BC8 34 #"ai matra"
-after ConsonantLetter always \x0BCA 1346 #"o"
-after ConsonantLetter always \x0BCB 135 #"o matra"
-after ConsonantLetter always \x0BCC 246 #"au matra"
-
-
-# Following needed in backtranslation to override rules in tables which may be included with this table
-# devanagari rules removed - JK
-
-always \x0B83 6 # tryingto avoiding deletion of dot 6 in back translation
-punctuation \x2019 356-3 # to override noback prefix in en-chardefs.cti table
-punctuation \x2018 6-236 #  to override noback prefix in en-chardefs.cti table
-punctuation ! 235 # to override digit 6 in loweredDigits6Dots.uti table
-
-midnum . 46
-midendnumericmodechars .
-always \x0BB3\x0BC8 456-34 # to override forward slash
-noback pass2 @56-56 @56-56 # to override rule in en-in-g1.ctb
-always \x0BB3\x002E 456-256 # to override bullet point
-endword \x0BA9\x0029 56-2356 # NNNA + )
-begmidword \x0B9E 25
-word \x0B9E 25
+# General rule: vowel after consonant is vowel sign (dependent vowel)
+after ConsonantLetter always \x0BBE 345  # TAMIL VOWEL SIGN AA
+after ConsonantLetter always \x0BBF 24   # TAMIL VOWEL SIGN I
+after ConsonantLetter always \x0BC0 35   # TAMIL VOWEL SIGN II
+after ConsonantLetter always \x0BC1 136  # TAMIL VOWEL SIGN U
+after ConsonantLetter always \x0BC2 1256 # TAMIL VOWEL SIGN UU
+after ConsonantLetter always \x0BC6 26   # TAMIL VOWEL SIGN E
+after ConsonantLetter always \x0BC7 15   # TAMIL VOWEL SIGN EE
+after ConsonantLetter always \x0BC8 34   # TAMIL VOWEL SIGN AI
+after ConsonantLetter always \x0BCA 1346 # TAMIL VOWEL SIGN O
+after ConsonantLetter always \x0BCB 135  # TAMIL VOWEL SIGN OO
+after ConsonantLetter always \x0BCC 246  # TAMIL VOWEL SIGN AU
